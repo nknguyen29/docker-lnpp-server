@@ -1,0 +1,18 @@
+$TTL    0
+@       IN      SOA     ns.mycodewont.run.rhizome-fai.net. root.exemple.com (
+                             5         ; Serial
+                         10800         ; Refresh
+                         86400         ; Retry
+                       2419200         ; Expire
+                        604800 )       ; Negative Cache TTL
+ ;
+@	IN	NS	ns
+@	IN	A	80.67.182.112
+ns      IN      A       80.67.182.112
+site	IN	A	80.67.182.112
+www	IN	A	80.67.182.112
+how	IN	A	80.67.182.112
+why	IN	A	80.67.182.112
+test	IN	A	80.67.182.112
+secret	IN	A	80.67.182.112
+

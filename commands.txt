@@ -1,0 +1,21 @@
+////
+
+
+sudo -i -u postgres psql
+
+
+////Docker
+sudo docker network create backend
+
+sudo docker rm -vf $(sudo docker ps -a -q)
+
+//supprimer tout les conteneurs existants
+
+docker network create pg-net
+
+docker run -d --name pg-test -e POSTGRES_DB=mydb -e POSTGRES_USER=api -e POSTGRES_PASSWORD=dreamer -v /root/bdd:/var/lib/postgresql/data --net pg-net postgres
+
+//https://librecours.net/module/picasoft/run/dk01/8-ex_bilan.xhtml
+
+
+docker run -it --net pg-net postgres psql -h pg-test -U snowden prism
