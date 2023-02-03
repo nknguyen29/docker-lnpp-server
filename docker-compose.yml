@@ -1,11 +1,11 @@
-version: '3'
+version: '3.8'
 services:
   proxy:
     image: nginx:1.18.0
     container_name: proxy
     ports:
-        - "80:80"
-    volumes:
+        - '80:80'
+    volumes:  
         - ./nginx/proxy:/etc/nginx/conf.d
     networks:
       - front
@@ -19,7 +19,6 @@ services:
       - ./nginx/site_home:/etc/nginx/conf.d
     networks:
       - front
-      - backend
     
 
   how:
@@ -31,7 +30,6 @@ services:
       - ./nginx/site_how:/etc/nginx/conf.d
     networks:
       - front
-      - backend
 
   why:
     image: nginx:1.18.0
@@ -42,20 +40,101 @@ services:
       - ./nginx/site_why:/etc/nginx/conf.d
     networks:
       - front
-      - backend
 
-  test:
+  veto:
     image: nginx:1.18.0
-    container_name: test
+    container_name: veto
     volumes:
-      - ./site_test:/var/www/html
-      - ./site_test:/usr/share/nginx/html
-      - ./nginx/site_test:/etc/nginx/conf.d
+      - ./site_veto:/var/www/html
+      - ./site_veto:/usr/share/nginx/html
+      - ./nginx/site_veto:/etc/nginx/conf.d
+    networks:
+      - front
+      - veto
+
+  php_veto:
+    image: pichouk/php
+    container_name: php_veto
+    volumes:
+      - ./site_veto:/var/www/html
+      - ./site_veto:/usr/share/nginx/html
+    networks:
+      - veto
+  
+  postgres_veto:
+    image: postgres:11
+    container_name: postgres_veto
+    restart: always
+    environment:
+      POSTGRES_DB: mydb
+      POSTGRES_USER: api
+      POSTGRES_PASSWORD: dreamer
+    volumes:
+      - ./bdd/veto:/var/lib/postgresql/data
+    networks:
+      - veto
+
+
+  secret:
+    image: nginx:1.18.0
+    container_name: secret
+    volumes:
+      - ./site_secret:/var/www/html
+      - ./site_secret:/usr/share/nginx/html
+      - ./nginx/site_secret:/etc/nginx/conf.d
     networks:
       - front
       - backend
+  
+  php_secret:
+    image: pichouk/php
+    container_name: secret_php
+    volumes:
+        - ./site_secret:/var/www/html
+        - ./site_secret:/usr/share/nginx/html
+    networks:
+      - backend
+
+  commandes:
+    image: nginx:1.18.0
+    container_name: commandes
+    volumes:
+      - ./site_commandes:/var/www/html
+      - ./site_commandes:/usr/share/nginx/html
+      - ./nginx/site_commandes:/etc/nginx/conf.d
+    networks:
+      - front
+      - commandes
+
+  php_commandes:
+    image: pichouk/php
+    container_name: php_commandes
+    volumes:
+      - ./site_commandes:/var/www/html
+      - ./site_commandes:/usr/share/nginx/html
+    networks:
+      - commandes
+  
+  postgres_commandes:
+    image: postgres:11
+    container_name: postgres_commandes
+    restart: always
+    environment:
+      POSTGRES_DB: dbcm
+      POSTGRES_USER: api
+      POSTGRES_PASSWORD: dreamer
+    volumes:
+      - ./bdd/commandes:/var/lib/postgresql/data
+    networks:
+      - commandes
 
 
 networks:
   front:
+    external: true
   backend:
+    external: true
+  veto:
+    external: true
+  commandes:
+    external: true

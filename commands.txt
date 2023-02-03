@@ -1,21 +1,63 @@
-////
+////commandes utiles
 
 
+
+
+
+////Postgres
 sudo -i -u postgres psql
 
+
+psql -c "instruction psql"
+psql -h localhost -U user -d db -c "instruction psql"
+
+
+
+\? : Liste des commandes psql
+
+\h : Liste des instructions SQL
+
+\h CREATE TABLE : Description de l'instruction SQL CREATE TABLE
+
+\d : Liste des relations (catalogue de données)
+
+\d maTable : Description de la relation maTable
+
+\q : Quitter psql
 
 ////Docker
 sudo docker network create backend
 
 sudo docker rm -vf $(sudo docker ps -a -q)
-
 //supprimer tout les conteneurs existants
 
-docker network create pg-net
+docker network create veto
+
+////Docker avec postgres
 
 docker run -d --name pg-test -e POSTGRES_DB=mydb -e POSTGRES_USER=api -e POSTGRES_PASSWORD=dreamer -v /root/bdd:/var/lib/postgresql/data --net pg-net postgres
 
-//https://librecours.net/module/picasoft/run/dk01/8-ex_bilan.xhtml
+// https://librecours.net/module/picasoft/run/dk01/8-ex_bilan.xhtml
+// docker run -d --name postgresql -e POSTGRES_DB=mydb -e POSTGRES_USER=api -e POSTGRES_PASSWORD=dreamer -v ./bdd/test:/var/lib/postgresql/data postgres:11
 
 
-docker run -it --net pg-net postgres psql -h pg-test -U snowden prism
+docker run -it --name postgresql -e POSTGRES_DB=mydb -e POSTGRES_USER=api -e POSTGRES_PASSWORD=dreamer -v ./bdd/test:/var/lib/postgresql/data postgres:11
+
+docker exec -it postgresql psql -h localhost -U api -d mydb
+
+
+
+docker run -it --name commandes -e POSTGRES_DB=dbcm -e POSTGRES_USER=api -e POSTGRES_PASSWORD=dreamer -v ./bdd/commandes:/var/lib/postgresql/data postgres:11
+
+docker exec -it commandes psql -h localhost -U api -d dbcm
+
+
+
+
+
+
+
+docker run -it --name postgresql -e POSTGRES_DB=mydb -e POSTGRES_USER=api -e POSTGRES_PASSWORD=dreamer -v ./bdd/comm:/var/lib/postgresql/data postgres:11
+docker run -it --name postgresql -e POSTGRES_DB=dbcm -e POSTGRES_USER=api -e POSTGRES_PASSWORD=dreamer -v ./bdd/commandes:/var/lib/postgresql/data postgres:11
+
+docker exec -it postgresql psql -h localhost -U api -d 

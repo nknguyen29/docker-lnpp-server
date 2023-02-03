@@ -15,4 +15,8 @@ how	IN	A	80.67.182.112
 why	IN	A	80.67.182.112
 test	IN	A	80.67.182.112
 secret	IN	A	80.67.182.112
-
+veto  IN  A 80.67.182.112
+presentation  IN  A 80.67.182.112
+aspects  IN  A 80.67.182.112
+connseils  IN  A 80.67.182.112
+commandes IN  A  80.67.182.112
